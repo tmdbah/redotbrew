@@ -22,7 +22,7 @@ brew "awscli"
 # Development Runtimes & Build Tools
 # ==========================================================
 
-brew "maven"
+brew "maven"  # formula pulls keg-only openjdk as a dependency; mvn uses JAVA_HOME (Temurin)
 brew "nvm"
 
 # ==========================================================
@@ -55,6 +55,8 @@ cask "drawio"
 # ==========================================================
 
 cask "mono-mdk"
+cask "temurin@21"
+cask "temurin@25"
 
 # ==========================================================
 # Mac App Store Applications

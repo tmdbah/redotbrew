@@ -108,13 +108,9 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
 
 
-# This script configures environment variables in the .zshrc file:
-# 1. Updates the PATH variable to include the Homebrew binary directory (/opt/homebrew/bin).
-# 2. Sets the JAVA_HOME environment variable to the path of Java version 17.0.15 using the `java_home` utility.
-# 3. Updates the PATH variable to include the Java binary directory ($JAVA_HOME/bin), ensuring Java commands are accessible.
 export PATH="/opt/homebrew/bin:$PATH"
-export JAVA_HOME=$(/usr/libexec/java_home -v 17.0.15)
-export PATH=$JAVA_HOME/bin:$PATH
+export JAVA_HOME=$(/usr/libexec/java_home -v 21)
+jdk() { export JAVA_HOME=$(/usr/libexec/java_home -v "$1"); java -version; }
 export PATH=${PATH}:/usr/local/mysql/bin
 # libpq (psql, pg_dump, etc.) is keg-only, so it's not symlinked onto PATH by default.
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
